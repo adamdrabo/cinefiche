@@ -14,7 +14,7 @@ struct SplashView: View {
     var body: some View {
         
         if isActive {
-            ContentView()
+            MainTabView()
         } else {
             ZStack {
                 Color.black
@@ -45,7 +45,7 @@ struct SplashView: View {
                 }
             }
             .onAppear {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
                     isActive = true
                 }
             }
