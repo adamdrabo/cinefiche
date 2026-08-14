@@ -8,8 +8,20 @@
 import SwiftUI
 
 struct SearchView: View {
+    
+    @State private var search = ""
+    
+    var filterFilms: [Film] {
+        
+        if search.isEmpty {
+            return filmsMock
+        } else {
+            return filmsMock.filter{ film in film.title.lowercased().contains(search.lowercased()) }
+        }
+    }
+    
     var body: some View {
-        List(filmsMock) { film in
+        List(filterFilms) { film in
             
             HStack {
                 
@@ -57,6 +69,7 @@ struct SearchView: View {
             }
         }
             .navigationTitle("Recherche")
+            .searchable(text: $search, prompt: "Rechercher un film")
         
       
     }
