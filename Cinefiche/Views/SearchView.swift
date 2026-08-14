@@ -20,8 +20,7 @@ struct SearchView: View {
                         
                     
                     Image(systemName: "film.circle.fill")
-                        .font(.title2)
-                        .foregroundStyle(.black)
+                        .font(.largeTitle)
                 }
                 
                 VStack(alignment: .leading) {

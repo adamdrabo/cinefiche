@@ -16,6 +16,8 @@ struct CineficheApp: App {
         WindowGroup {
             SplashView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                .preferredColorScheme(.dark)
+                .tint(.yellow)
         }
     }
 }
