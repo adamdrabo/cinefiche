@@ -30,4 +30,23 @@ struct FilmFetch {
         
         return response.results
     }
+    
+    func displayPopularMovies() async throws -> [FilmObject] {
+        var components = URLComponents(string:"https://api.themoviedb.org/3/movie/popular")!
+        
+        components.queryItems = [
+            URLQueryItem(name: "api_key", value: apiKey)
+        ]
+        
+        guard let url = components.url else {
+            throw NetworkError.invalidURL
+        }
+        
+        let request = URLRequest(url: url)
+        
+        let response = try await service.fetch(request, as: FilmResponse.self)
+
+        return response.results
+
+    }
 }

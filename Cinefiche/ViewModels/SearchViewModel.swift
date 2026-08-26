@@ -39,4 +39,29 @@ class SearchViewModel {
         isLoading = false
     }
     
+    
+    func loadPopular() async {
+        isLoading = true
+        errorMessage = nil
+        
+        do {
+            let films = try await filmFetch.displayPopularMovies()
+            results = films
+        } catch is URLError {
+            errorMessage = "Vérifiez votre connexion."
+        } catch is DecodingError {
+            errorMessage = "Format de données inattendu."
+        } catch let error as NetworkError {
+            switch error {
+            case .invalidURL:
+                errorMessage = "L'adresse de recherche est invalide."
+            case .invalidResponse:
+                errorMessage = "Erreur du serveur."
+            }
+        } catch {
+            errorMessage = "Une erreur est survenue."
+        }
+        
+        isLoading = false
+    }
 }

@@ -35,11 +35,36 @@ struct SearchView: View {
                     Text(error).foregroundStyle(.red)
                 } else {
                     List(viewmodel.results) { film in
-                        Text(film.title)
+                       
+                        HStack {
+                            AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(film.posterPath ?? "")")) { image in
+                                image
+                                    .resizable()
+                                    .scaledToFill()
+                            } placeholder: {
+                                ProgressView()
+                            }
+                            .frame(width: 60, height: 90)
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                            
+                            VStack(alignment: .leading) {
+                                Text(film.title)
+                                
+                                HStack {
+                                    Text(film.releaseDate)
+                                    
+                                    Text("\(film.voteAverage)")
+                                }
+                            }
+                        }
                     }
                 }
             }
+            .task {
+               await viewmodel.loadPopular()
+            }
     }
+        
 }
 
 #Preview {
