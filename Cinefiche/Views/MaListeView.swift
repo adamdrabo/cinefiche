@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct MaListeView: View {
+    
+    // Liste affiche une observation sur un film que j'ai observe
     var body: some View {
         Text("Ma liste")
             .navigationTitle("Ma liste")
