@@ -31,7 +31,7 @@ struct FilmRow: View {
                     Image(systemName: "star.fill")
                         .foregroundStyle(.yellow)
                     
-                    Text("\(String(format: "%.1f", film.voteAverage))")
+                    Text(String(format: "%.1f", film.voteAverage))
                 }
                 .font(.subheadline)
                 .foregroundStyle(.gray)

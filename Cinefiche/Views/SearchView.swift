@@ -60,20 +60,28 @@ struct SearchView: View {
                         ScrollView {
                             LazyVGrid(columns: colonnes , spacing: 16) {
                                 ForEach(viewmodel.results) { film in
-                                    FilmGridCell(film: film)
+                                    NavigationLink(value: film) {
+                                        FilmGridCell(film: film)
+                                    }
                                 }
                             }
                             .padding()
                         }
                     } else {
                         List(viewmodel.results) { film in
-                            FilmRow(film: film)
+                            NavigationLink(value: film) {
+                                FilmRow(film: film)
+                            }
+                           
                         }
                     }
                 }
             }
             .task {
                await viewmodel.loadPopular()
+            }
+            .navigationDestination(for: FilmObject.self) { film in
+                FilmDetailView(film: film)
             }
     }
         
