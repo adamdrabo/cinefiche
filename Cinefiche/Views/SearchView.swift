@@ -11,51 +11,63 @@ struct SearchView: View {
     
     @State private var search = ""
     @State private var viewmodel = SearchViewModel()
+    let colonnes = [GridItem (.flexible()), GridItem (.flexible())]
     var body: some View {
         
         // Mon textfield doit declenche un appel reseau sur clique bouton
         // Par defaut une vue vide
         // Configuration  à mon goût
             
-            VStack {
-                TextField("Rechercher (ex: nebula)", text: $search)
-                    .padding()
-                    .onSubmit {
-                        Task{
-                            await viewmodel.search(query: search)
+            VStack(alignment: .leading, spacing: 0) {
+                
+                    Text("Rechercher")
+                        .font(.title)
+                        .fontWeight(.bold)
+                        .foregroundStyle(.yellow)
+                        .padding()
+                
+                
+                    TextField("Rechercher (ex: nebula)", text: $search, axis: .vertical)
+                        .textFieldStyle(.plain)
+                        .padding(12)
+                        .background(Color.black.opacity(0.3))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(.yellow, lineWidth: 3)
+                            
+                        )
+                        .padding(.horizontal)
+                        .onSubmit {
+                            Task{
+                                await viewmodel.search(query: search)
+                            }
                         }
-                    }
+                
                 
                 if viewmodel.isLoading {
                     ProgressView("Recherche en cour...")
                         .progressViewStyle(.circular)
                         .tint(.yellow)
                         .controlSize(.large)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+
                 } else if let error = viewmodel.errorMessage {
-                    Text(error).foregroundStyle(.red)
+                    Text(error)
+                        .foregroundStyle(.red)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    List(viewmodel.results) { film in
-                       
-                        HStack {
-                            AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w500\(film.posterPath ?? "")")) { image in
-                                image
-                                    .resizable()
-                                    .scaledToFill()
-                            } placeholder: {
-                                ProgressView()
-                            }
-                            .frame(width: 60, height: 90)
-                            .clipShape(RoundedRectangle(cornerRadius: 8))
-                            
-                            VStack(alignment: .leading) {
-                                Text(film.title)
-                                
-                                HStack {
-                                    Text(film.releaseDate)
-                                    
-                                    Text("\(film.voteAverage)")
+                    if search.isEmpty {
+                        ScrollView {
+                            LazyVGrid(columns: colonnes , spacing: 16) {
+                                ForEach(viewmodel.results) { film in
+                                    FilmGridCell(film: film)
                                 }
                             }
+                            .padding()
+                        }
+                    } else {
+                        List(viewmodel.results) { film in
+                            FilmRow(film: film)
                         }
                     }
                 }
