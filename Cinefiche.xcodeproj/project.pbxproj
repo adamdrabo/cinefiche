@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		70E7DBDB3047C7A50006E9D3 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 70E7DBDA3047C7780006E9D3 /* README.md */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		706A305630255F0D00ED7405 /* Cinefiche.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cinefiche.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		70E7DBDA3047C7780006E9D3 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +37,7 @@
 		706A304D30255F0D00ED7405 = {
 			isa = PBXGroup;
 			children = (
+				70E7DBDA3047C7780006E9D3 /* README.md */,
 				706A305830255F0D00ED7405 /* Cinefiche */,
 				706A305730255F0D00ED7405 /* Products */,
 			);
@@ -109,6 +115,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				70E7DBDB3047C7A50006E9D3 /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
