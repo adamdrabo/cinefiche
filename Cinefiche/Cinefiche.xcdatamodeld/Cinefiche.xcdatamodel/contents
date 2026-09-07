@@ -4,11 +4,13 @@
         <attribute name="id" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="posterPath" optional="YES" attributeType="String"/>
         <attribute name="title" optional="YES" attributeType="String"/>
+        <relationship name="visionnages" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="VisionnageEntity" inverseName="film" inverseEntity="VisionnageEntity"/>
     </entity>
     <entity name="VisionnageEntity" representedClassName="VisionnageEntity" syncable="YES" codeGenerationType="class">
         <attribute name="commentaire" optional="YES" attributeType="String"/>
         <attribute name="dateCreation" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="dateVue" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="note" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="film" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="FilmEntity" inverseName="visionnages" inverseEntity="FilmEntity"/>
     </entity>
 </model>

@@ -6,13 +6,40 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct VisionnageFormView: View {
-    @State private var note = 0
-    @State private var commentaire = ""
-    @State private var dateVue = Date()
+    private let film: FilmObject?
+    private let visionnage: VisionnageEntity?
+    
+    @State private var note: Int
+    @State private var commentaire: String
+    @State private var dateVue: Date
+    
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.managedObjectContext) private var viewContext
+    
+    
+    init(film: FilmObject) {
+        self.film = film
+        self.visionnage = nil
+        _note = State(initialValue: 0)
+        _commentaire = State(initialValue: "")
+        _dateVue = State(initialValue: Date())
+    }
+    
+    
+    init(visionnage: VisionnageEntity) {
+        self.film = nil
+        self.visionnage = visionnage
+        _note = State(initialValue: Int(visionnage.note))
+        _commentaire = State(initialValue: visionnage.commentaire ?? "")
+        _dateVue = State(initialValue: visionnage.dateVue ?? Date())
+    }
+    
+    private var estModification: Bool { visionnage != nil }
+    
     var body: some View {
-        
         NavigationStack {
             Form {
                 Section("Note") {
@@ -33,32 +60,45 @@ struct VisionnageFormView: View {
                         .lineLimit(3...6)
                 }
                 
-                
                 Section("Date de visionnage") {
                     DatePicker("Date", selection: $dateVue, displayedComponents: .date)
                 }
             }
-            .navigationTitle("Nouveau visionnage")
+            .navigationTitle(estModification ? "Modifier le visionnage" : "Nouveau visionnage")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Annuler") {
-                        
+                        dismiss()
                     }
                 }
                 
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Ajouter") {
-                        
+                    Button(estModification ? "Enregistrer" : "Ajouter") {
+                        enregistrer()
                     }
                     .disabled(commentaire.isEmpty)
                 }
             }
         }
+    }
+    
+    private func enregistrer() {
+        let vm = VisionnageViewModel(context: viewContext)
         
+        if let visionnage {
+            vm.modifierVisionnage(visionnage, note: note, commentaire: commentaire, dateVue: dateVue)
+        } else if let film {
+            vm.ajouterVisionnage(pour: film, note: note, commentaire: commentaire, dateVue: dateVue)
+        }
+        
+        dismiss()
     }
 }
 
 #Preview {
-    VisionnageFormView()
+    VisionnageFormView(film: FilmObject(
+        id: 1, title: "Inception", overview: "...",
+        posterPath: nil, releaseDate: "2010-07-15", voteAverage: 8.4
+    ))
 }

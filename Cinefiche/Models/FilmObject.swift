@@ -26,3 +26,16 @@ struct FilmObject: Codable, Identifiable, Hashable {
 struct FilmResponse: Codable {
     let results: [FilmObject]
 }
+
+
+
+extension FilmObject {
+    init(from entity: FilmEntity) {
+        id = Int(entity.id)
+        title = entity.title ?? ""
+        overview = ""
+        posterPath = entity.posterPath
+        releaseDate = ""
+        voteAverage = 0
+    }
+}
