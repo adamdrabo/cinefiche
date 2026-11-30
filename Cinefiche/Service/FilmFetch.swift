@@ -8,7 +8,7 @@
 import Foundation
 
 struct FilmFetch {
-    private let apiKey = "b60fa85e05956fe720b31ba1c677fba3"
+    private let apiKey = Secrets.tmdbApiKey
     private let service = NetworkService()
     
     func searchFilms(search: String?) async throws -> [FilmObject] {
