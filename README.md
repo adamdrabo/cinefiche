@@ -77,3 +77,10 @@ L'application utilise exclusivement la navigation par valeur (`NavigationLink(va
 ## Configuration
 
 L'application nécessite une clé d'API TMDb, définie dans `FilmFetch.swift`.
+
+## Configuration de la clé API
+
+1. Créer une clé API gratuite sur https://www.themoviedb.org/settings/api
+2. Copier `Secrets.swift.example` dans `Cinefiche/Service/Secrets.swift`
+3. Remplacer `YOUR_TMDB_API_KEY` par sa clé
+
